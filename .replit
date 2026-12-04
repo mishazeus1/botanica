@@ -1,0 +1,8 @@
+# Replit: собрать сайт и показать его в превью (бесплатно, без деплоя)
+run = "python3 build.py && python3 -m http.server 8080 --directory dist"
+entrypoint = "build.py"
+modules = ["python-3.11"]
+
+[[ports]]
+localPort = 8080
+externalPort = 80
