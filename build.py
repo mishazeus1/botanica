@@ -173,13 +173,13 @@ def b_form(s):
 def b_contacts(s):
     S = SITE
     q = 'https://yandex.ru/map-widget/v1/?text=' + S['maps'].split('text=')[1] + '&z=16'
-    return (f'<section class="sec"><div class="wrap"><div class="split wide"><div class="map" data-rv>'
+    return (f'<section class="sec"><div class="wrap"><div class="split wide"><div class="map-col" data-rv><div class="map">'
             f'<a class="map-static" href="{E(S["maps"])}" target="_blank" rel="noopener" aria-label="Открыть Ботанику в Яндекс Картах"><img src="{E(asset("media/map.jpg"))}" alt="Карта: {E(S["address"])}, рядом метро {E(S["metro"])}" loading="lazy" decoding="async"><span class="map-pin" aria-hidden="true"></span></a>'
             + ('' if PREVIEW else f'<iframe src="{E(q)}" title="Ботаника на Яндекс Картах" loading="lazy" allowfullscreen onload="this.classList.add(\'on\')"></iframe>')
-            + f'<a class="map-link ulink" href="{E(S["maps"])}" target="_blank" rel="noopener">Открыть в Яндекс Картах →</a></div>'
+            + f'</div><a class="map-link ulink" href="{E(S["maps"])}" target="_blank" rel="noopener">Открыть в Яндекс Картах →</a></div>'
             f'<div data-rv><div class="num">Адрес</div><h3>{E(S["city"])}, {E(S["address"])}</h3>'
             f'<p>Метро: {E(S["metro"])}<br>{E(S["hours"])}<br>{E(S["breakfast"])}</p>'
-            f'<div class="specs contacts-specs" style="grid-template-columns:1fr 1fr"><div><b style="font-size:26px"><a href="tel:{S["phone_raw"]}">{E(S["phone"])}</a></b><span>бронирование</span></div>'
+            f'<div class="specs contacts-specs"><div><b style="font-size:26px"><a href="tel:{S["phone_raw"]}">{E(S["phone"])}</a></b><span>бронирование</span></div>'
             f'<div><b style="font-size:26px"><a href="tel:{S["phone2_raw"]}">{E(S["phone2"])}</a></b><span>банкеты и мероприятия</span></div></div>'
             f'<p style="margin-top:22px"><a class="ulink" href="mailto:{S["email"]}">{E(S["email"])}</a> · <a class="ulink" href="{E(S["max"])}" target="_blank" rel="noopener">Написать в Max</a></p></div></div></div></section>')
 
