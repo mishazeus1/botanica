@@ -185,8 +185,16 @@ if (reduce || !window.gsap) {
   const tour = $('.tour');
   if (tour) {
     const video = $('#tourVideo');
-    video.src = innerWidth < 760 ? video.dataset.srcSm : video.dataset.src;
+    const vsrc = innerWidth < 760 ? video.dataset.srcSm : video.dataset.src;
+    video.src = vsrc;
     video.load();
+    /* some hosts (Replit static) ignore Range requests, so the video is not seekable;
+       load it fully into a blob — blob URLs are always seekable */
+    fetch(vsrc).then(r => r.ok ? r.blob() : Promise.reject()).then(b => {
+      const t = video.currentTime;
+      video.src = URL.createObjectURL(b);
+      video.addEventListener('loadedmetadata', () => { video.currentTime = t; ScrollTrigger.refresh(); }, { once: true });
+    }).catch(() => {});
     const D = +tour.dataset.duration;
     const caps = $$('.cap', tour), chaps = $$('.chap li', tour);
     const times = caps.map(c => +c.dataset.t), N = caps.length;
