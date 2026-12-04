@@ -397,4 +397,6 @@ if __name__ == '__main__':
         open(f'{OUT}/sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
         open(f'{OUT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE["url"]}/sitemap.xml\nHost: {SITE["url"]}\n')
         open(f'{OUT}/.nojekyll', 'w').write('')
+        # committed copy for hosts that serve files as-is without running a build (Replit static)
+        shutil.rmtree('site-dist', ignore_errors=True); shutil.copytree(OUT, 'site-dist')
     print('built', OUT, len(PAGES), 'pages')
