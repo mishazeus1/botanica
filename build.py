@@ -13,6 +13,7 @@ except ImportError:
 
 PREVIEW = '--preview' in sys.argv
 OUT = 'preview' if PREVIEW else 'dist'
+SHOW_TOUR = False  # видео-прогулка на главной: включить, когда будет хорошее видео
 BYSLUG = {p['slug']: p for p in PAGES}
 EXT = ('menu_pdf', 'halls_pdf', 'eda', 'card_form', 'max', 'maps')
 def ext(t): return ' target="_blank" rel="noopener"' if t in EXT or str(t).startswith('http') else ''
@@ -318,16 +319,17 @@ def home():
                 dict(img='L50', title='Мероприятия', text='Банкеты от 3 500 ₽ на гостя, свадьбы, дни рождения, корпоративы.', href='events', more='Форматы и заявка'),
                 dict(img='benedict', title='Завтраки', text='Будни 10:00–13:00, выходные 10:00–16:00.', href='breakfast', more='Меню завтраков'),
                 dict(img='L54', title='Бар и вино', text='Более 150 позиций винной карты и авторские коктейли.', href='bar', more='Винная карта')]
+    TOUR_HTML = (f'<section class="tour" id="tour" aria-label="Прогулка по ресторану" data-duration="32.6">'
+            f'<video id="tourVideo" muted playsinline preload="auto" poster="{asset("media/poster.jpg")}" data-src="{asset("media/tour-1280.mp4")}" data-src-sm="{asset("media/tour-854.mp4")}"></video>'
+            f'<div class="shade2" aria-hidden="true"></div><p class="tour-hint">Прогулка по ресторану · листайте</p>{caps}'
+            f'<nav class="chap" aria-hidden="true"><ul>{chaps}</ul></nav><div class="tour-prog"></div><button type="button" class="tour-skip" data-skip aria-label="Пропустить видео-прогулку и перейти дальше"><span>Пропустить прогулку</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></section>')
     return (f'<div class="pre" aria-hidden="true"><div class="pre-name">{logo()}</div><div class="pre-count">0</div><div class="pre-line"></div></div>'
             f'<section class="hero" aria-label="Ботаника">{img("hero", "Зал Ботаники: круглый стол под люстрой, винные полки и деревянные панели", eager=True)}<div class="shade"></div>'
             f'<div class="hero-in wrap"><p class="kicker fade">Итальянский ресторан на Большой Грузинской с историей более 20 лет</p>'
             f'<h1 class="hero-title"><span class="sr">Ботаника — итальянский ресторан в Москве</span>{logo()}</h1><div class="hero-bar">'
             f'<div class="fade"><b>{E(S["address"])}</b>{E(S["city"])}</div><div class="fade"><b>{E(S["hours"])}</b>м. {E(S["metro"])}</div>'
-            f'<div class="fade"><b>Листайте вниз</b>Покажем ресторан изнутри<button type="button" class="skip-link" data-skip>Пропустить прогулку ↓</button></div><a class="btn fade" href="{href("contacts#bron")}" data-magnet>Забронировать стол</a></div></div></section>'
-            f'<section class="tour" id="tour" aria-label="Прогулка по ресторану" data-duration="32.6">'
-            f'<video id="tourVideo" muted playsinline preload="auto" poster="{asset("media/poster.jpg")}" data-src="{asset("media/tour-1280.mp4")}" data-src-sm="{asset("media/tour-854.mp4")}"></video>'
-            f'<div class="shade2" aria-hidden="true"></div><p class="tour-hint">Прогулка по ресторану · листайте</p>{caps}'
-            f'<nav class="chap" aria-hidden="true"><ul>{chaps}</ul></nav><div class="tour-prog"></div><button type="button" class="tour-skip" data-skip aria-label="Пропустить видео-прогулку и перейти дальше"><span>Пропустить прогулку</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></section>'
+            + (f'<div class="fade"><b>Листайте вниз</b>Покажем ресторан изнутри<button type="button" class="skip-link" data-skip>Пропустить прогулку ↓</button></div>' if SHOW_TOUR else f'<div class="fade"><b><a href="tel:{S["phone_raw"]}">{E(S["phone"])}</a></b>бронирование столов</div>') + f'<a class="btn fade" href="{href("contacts#bron")}" data-magnet>Забронировать стол</a></div></div></section>'
+            + (TOUR_HTML if SHOW_TOUR else '')
             + b_prose(dict(text=HOME_PROSE))
             + b_facts(dict(items=[('2006', '', 'год открытия на Большой Грузинской', False), ('150+', '', 'позиций в винной карте', False), ('до 100', '', 'гостей при полном закрытии', False)]))
             + b_cards(dict(title='Ботаника изнутри', lead='Всё, что нужно знать до визита.', cols=3, items=sections))
