@@ -1,0 +1,9 @@
+name = "botanica-leads"
+main = "leads.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[vars]
+TG_CHAT = "288113313"
+MAIL_TO = "cafebotanika@mail.ru"
+# TG_TOKEN задаётся как секрет в Cloudflare (Settings → Variables and Secrets), не в репозитории
