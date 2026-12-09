@@ -167,9 +167,9 @@ def b_form(s):
     else:
         f += [field('Событие', 'event', opts=['Вина Пьемонта', 'Ужин трюфеля', 'Новогодний вечер']), field('Гостей', 'guests', opts=['1', '2', '3', '4'])]
         btn, ok = 'Записаться', 'Спасибо! Подтвердим место звонком.'
-    return (f'<section class="sec alt" id="{s["id"]}"><div class="wrap">{head(s)}<form class="form" data-rv novalidate>{"".join(f)}'
+    return (f'<section class="sec alt" id="{s["id"]}"><div class="wrap">{head(s)}<form class="form" data-rv novalidate data-kind="{k}">{"".join(f)}<label class="hp" aria-hidden="true">Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
             f'<div class="row"><span class="note">Нажимая кнопку, вы соглашаетесь с <a class="ulink" href="{href('privacypolicy')}">политикой обработки персональных данных</a>.</span><button class="btn" type="submit" data-magnet>{btn}</button></div>'
-            f'<p class="ok" role="status">{ok}</p></form></div></section>')
+            f'<p class="ok" role="status">{ok}</p><p class="err" role="alert">Не получилось отправить заявку. Позвоните нам: <a href="tel:{SITE["phone_raw"]}">{E(SITE["phone"])}</a>.</p></form></div></section>')
 
 def b_contacts(s):
     S = SITE

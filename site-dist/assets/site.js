@@ -29,11 +29,24 @@ const setMenu = open => {
 burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-/* forms: template — no backend yet */
-$$('form.form').forEach(f => f.addEventListener('submit', e => {
+/* forms → Cloudflare Worker → Telegram + e-mail */
+const LEAD_URLS = ['https://api.botanica.moscow/', 'https://botanica-leads.mishazeus1.workers.dev/'];
+$$('form.form').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!f.reportValidity()) return;
-  f.classList.add('sent');
+  if (f.classList.contains('busy') || !f.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(f));
+  data.kind = f.dataset.kind; data.page = location.pathname;
+  const btn = f.querySelector('button[type=submit]');
+  f.classList.add('busy'); f.classList.remove('fail'); if (btn) btn.disabled = true;
+  let ok = false;
+  for (const u of LEAD_URLS) {
+    try {
+      const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (r.ok || r.status === 429) { ok = r.ok; break; }
+    } catch (_) { /* try next endpoint */ }
+  }
+  f.classList.remove('busy'); if (btn) btn.disabled = false;
+  if (ok) { f.classList.add('sent'); f.reset(); } else f.classList.add('fail');
 }));
 
 /* menu: delivery-app style — chips, search, dish card */
