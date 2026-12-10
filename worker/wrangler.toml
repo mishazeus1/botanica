@@ -4,7 +4,7 @@ compatibility_date = "2025-11-01"
 workers_dev = true
 
 [vars]
-TG_CHAT = "288113313"
+TG_CHAT = "288113313,5822272596"
 MAIL_TO = "cafebotanika@mail.ru"
 MAIL_FROM = "zayavki@botanica.moscow"
 # TG_TOKEN задаётся как секрет в Cloudflare (Settings → Variables and Secrets), не в репозитории
