@@ -1,5 +1,5 @@
 // Cloudflare Worker: приём заявок с сайта «Ботаника» → Telegram (+ почта, когда подключена Email Routing)
-// Секреты/переменные: TG_TOKEN (secret), TG_CHAT (id чата), MAIL_TO (адрес), привязка send_email EMAIL — по желанию.
+// Секреты/переменные: TG_TOKEN (secret), TG_CHAT (id чатов через запятую), MAIL_TO (адрес), привязка send_email EMAIL — по желанию.
 import { EmailMessage } from 'cloudflare:email';
 const ORIGINS = ['https://botanica.moscow', 'https://www.botanica.moscow', 'https://botanica-maksakova2904.replit.app'];
 const KINDS = { booking: 'Бронь стола', banquet: 'Заявка на мероприятие', cert: 'Подарочный сертификат', event: 'Запись на событие' };
@@ -42,10 +42,12 @@ export default {
     const tgText = `<b>${esc(kind)}</b>\n` + lines.map(([l, v]) => `${l}: ${esc(v)}`).join('\n') + `\n\n<i>${esc(when)} · ${esc(page)}</i>`;
     const tasks = [];
     if (env.TG_TOKEN && env.TG_CHAT) {
-      tasks.push(fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: env.TG_CHAT, text: tgText, parse_mode: 'HTML', disable_web_page_preview: true }),
-      }).then(r => r.ok));
+      for (const chat of String(env.TG_CHAT).split(',').map(x => x.trim()).filter(Boolean)) {
+        tasks.push(fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chat, text: tgText, parse_mode: 'HTML', disable_web_page_preview: true }),
+        }).then(r => r.ok));
+      }
     }
     if (env.EMAIL && env.MAIL_TO) {
       tasks.push((async () => {
